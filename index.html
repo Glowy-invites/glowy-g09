@@ -1,0 +1,821 @@
+<!doctype html>
+<html lang="en" translate="no" class="notranslate">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>Lucia &amp; Matteo — Wedding Invitation</title>
+    <meta name="description" content="Join us to celebrate the wedding of Lucia &amp; Matteo at Château de la Couronne." />
+    <meta name="author" content="Mourad &amp; Layan" />
+    <link rel="icon" type="image/webp" href="assets/images/favicon.webp" />
+    <link rel="stylesheet" href="css/styles.css" />
+  </head>
+  <body>
+    <!-- Background Music -->
+    <audio id="bg-music" src="assets/media/ballerina.mp3" loop preload="auto"></audio>
+
+    <!-- Music Mute / Unmute Button -->
+    <button
+      id="music-toggle"
+      type="button"
+      class="music-toggle"
+      aria-label="Mute"
+      aria-pressed="false"
+    >
+      <svg id="icon-volume-on" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+        <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+        <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+      </svg>
+      <svg id="icon-volume-off" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" hidden>
+        <path d="M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z"></path>
+        <line x1="22" y1="9" x2="16" y2="15"></line>
+        <line x1="16" y1="9" x2="22" y2="15"></line>
+      </svg>
+    </button>
+
+    <!-- Intro Envelope Overlay -->
+    <div id="intro-overlay" class="intro-overlay" role="button" tabindex="0" aria-label="Tap to open">
+      <video
+        id="intro-video"
+        class="intro-video"
+        src="assets/media/intro-video.mp4"
+        playsinline
+        webkit-playsinline="true"
+        muted
+        preload="auto"
+        disablepictureinpicture
+      ></video>
+      <img
+        id="intro-poster"
+        class="intro-poster"
+        src="assets/images/envelope-frame.webp"
+        alt="Invitation envelope with wax seal"
+        data-i18n-alt="intro.envelopeAlt"
+        loading="eager"
+        fetchpriority="high"
+      />
+      <p id="intro-prompt" class="intro-prompt is-pulsing" data-i18n="intro.tap">Tap to open</p>
+    </div>
+
+    <!-- Language Switcher (shown after intro) -->
+    <div id="lang-switcher" dir="ltr" class="lang-switcher" hidden>
+      <button type="button" class="lang-btn is-active" data-lang="en" aria-pressed="true" aria-label="Switch to English">EN</button>
+      <span class="lang-divider" aria-hidden="true"></span>
+      <button type="button" class="lang-btn" data-lang="es" aria-pressed="false" aria-label="Switch to Spanish">ES</button>
+    </div>
+
+    <!-- Main Invitation Content -->
+    <main id="invitation-main" class="invitation-main" hidden>
+      <!-- Ambient Particle Layers -->
+      <div id="layer-stars" class="ambient-layer ambient-absolute layer-stars" aria-hidden="true">
+        <div id="stars-left" class="stars-col stars-col--left"></div>
+        <div id="stars-right" class="stars-col stars-col--right"></div>
+      </div>
+      <div id="layer-sparkles" class="ambient-layer ambient-absolute layer-sparkles" aria-hidden="true"></div>
+      <div id="layer-fireflies" class="ambient-layer ambient-fixed layer-fireflies" aria-hidden="true"></div>
+      <div id="layer-petals" class="ambient-layer ambient-fixed layer-petals" aria-hidden="true"></div>
+      <div id="layer-shooting" class="ambient-layer ambient-fixed layer-shooting" aria-hidden="true"></div>
+      <div id="layer-trail" class="ambient-layer ambient-fixed layer-trail" aria-hidden="true"></div>
+
+      <!-- 1. Hero Section -->
+      <section class="hero-section">
+        <img
+          id="hero-poster"
+          src="assets/images/hero-poster.webp"
+          alt=""
+          aria-hidden="true"
+          loading="eager"
+          fetchpriority="high"
+          class="hero-poster animate-slow-zoom"
+        />
+        <video
+          id="hero-video"
+          class="hero-video"
+          autoplay
+          muted
+          loop
+          playsinline
+          webkit-playsinline="true"
+          preload="auto"
+          disablepictureinpicture
+          poster="assets/images/hero-poster.webp"
+          aria-hidden="true"
+          tabindex="-1"
+        >
+          <source src="assets/media/hero-bg.mp4" type="video/mp4" />
+        </video>
+        <div class="hero-glow" aria-hidden="true"></div>
+        <div id="hero-dust" class="ambient-layer ambient-absolute" aria-hidden="true"></div>
+        <div id="hero-twinkles" class="ambient-layer ambient-absolute" aria-hidden="true"></div>
+
+        <div class="hero-content-wrap">
+          <div id="hero-arch" class="hero-arch">
+            <div class="hero-arch-outer" aria-hidden="true"></div>
+            <div class="hero-arch-inner" aria-hidden="true"></div>
+            <div class="hero-arch-backdrop" aria-hidden="true">
+              <div class="hero-arch-backdrop-fill"></div>
+            </div>
+            <div class="hero-text-stack">
+              <p class="hero-kicker" data-i18n="hero.kicker">The Wedding of</p>
+              <h1 class="hero-names">
+                <span class="name-line">Lucia</span>
+                <span class="amp">&amp;</span>
+                <span class="name-line">Matteo</span>
+              </h1>
+              <div class="gold-rule hero-rule" aria-hidden="true"></div>
+              <p id="hero-date" class="hero-date">27 July 2027</p>
+              <p class="hero-venue">Château de la Couronne,
+Nouvelle-Aquitaine, France</p>
+              <svg class="hero-ornament" aria-hidden="true" viewBox="0 0 32 48" fill="none" stroke="hsl(var(--gold))" stroke-width="1">
+                <path d="M8 40C8 40 4 38 4 30C4 22 8 16 16 16C24 16 28 22 28 30C28 38 24 40 24 40M16 44V16M4 30H28M10 8C10 8 12 4 16 4C20 4 22 8 22 8" />
+              </svg>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. Welcome & Time / Location -->
+      <section class="welcome-section">
+        <div class="welcome-chateau-wrap">
+          <img
+            src="assets/images/welcome-chateau.webp"
+            alt="Château illustration"
+            class="welcome-chateau-img reveal"
+            loading="lazy"
+          />
+        </div>
+        <div class="venue-frame-wrap">
+          <div class="venue-frame-border" aria-hidden="true"></div>
+          <div class="venue-frame-content">
+            <div class="gold-rule w-16 mx-auto mb-8"></div>
+            <h2 class="welcome-title reveal" data-i18n="welcome.title1">Join Us To Celebrate
+Our Wedding</h2>
+            <div class="gold-rule w-24 mx-auto my-7"></div>
+            <div class="space-y-5 reveal">
+              <p class="welcome-body" data-i18n="welcome.p1">We are so excited to celebrate this
+special day with you.</p>
+            </div>
+            <div class="details-block reveal">
+              <h3 class="details-heading" data-i18n="details.title">Time &amp; Location</h3>
+              <p class="details-location">Château de la Couronne,
+Nouvelle-Aquitaine, France</p>
+              <p class="details-time" data-i18n="welcome.time">7:00 PM</p>
+              <div class="flex-center">
+                <a
+                  href="https://www.google.com/maps/search/?api=1&amp;query=Ch%C3%A2teau+de+la+Couronne+Marthon"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="royal-btn-subtle"
+                >
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span data-i18n="details.openMaps">Open in Google Maps</span>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Countdown -->
+      <section id="countdown" class="countdown-section">
+        <div class="countdown-glow" aria-hidden="true"></div>
+        <div id="countdown-stars" class="ambient-layer ambient-absolute" aria-hidden="true"></div>
+        <img src="assets/images/countdown-drape-left.webp" alt="" aria-hidden="true" loading="eager" class="drape drape--left" />
+        <img src="assets/images/countdown-drape-right.webp" alt="" aria-hidden="true" loading="eager" class="drape drape--right" />
+
+        <div class="countdown-inner">
+          <h2 class="countdown-title reveal" data-i18n="countdown.title">Countdown</h2>
+          <p class="countdown-subtitle reveal" data-i18n="countdown.subtitle">Until 27 July 2027</p>
+          <div class="countdown-grid reveal">
+            <div class="countdown-cell">
+              <span id="cd-days" class="countdown-value">00</span>
+              <span class="countdown-label" data-i18n="countdown.days">Days</span>
+              <div class="countdown-divider" aria-hidden="true"></div>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-hours" class="countdown-value">00</span>
+              <span class="countdown-label" data-i18n="countdown.hours">Hours</span>
+              <div class="countdown-divider" aria-hidden="true"></div>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-minutes" class="countdown-value">00</span>
+              <span class="countdown-label" data-i18n="countdown.minutes">Minutes</span>
+              <div class="countdown-divider" aria-hidden="true"></div>
+            </div>
+            <div class="countdown-cell">
+              <span id="cd-seconds" class="countdown-value">00</span>
+              <span class="countdown-label" data-i18n="countdown.seconds">Seconds</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. Dress Code -->
+      <section class="section-padding section-ivory">
+        <div class="max-w-2xl mx-auto relative px-6">
+          <div class="flex-col-center relative z-10 reveal">
+            <img src="assets/images/fan.webp" alt="Decorative fan" class="dress-fan" loading="lazy" />
+            <h2 class="section-heading" data-i18n="dress.title">Dress Code</h2>
+            <div class="gold-rule mx-auto"></div>
+            <p class="mt-4 text-plum-90 font-body italic text-lg" data-i18n="dress.subtitle">Formal Black-Tie</p>
+            <p class="mt-6 text-plum-85 font-body leading-relaxed max-w-xl" data-i18n="dress.formal.desc">
+              In the spirit of a candlelit evening at the château, we invite you to dress in your most refined black-tie attire. Gentlemen in tuxedos or dark formal suits; ladies in floor-length gowns or elegant cocktail dresses.
+            </p>
+            <p class="mt-4 text-plum-75 font-body italic leading-relaxed max-w-xl" data-i18n="dress.note.desc">
+              Embrace soft romantic tones — champagne, blush, dusty blue, sage, plum and midnight — and step lightly on grass and gravel with heels that can dance until dawn. Please reserve ivory and off-white for the bride.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. FAQ -->
+      <section class="section-padding section-ivory">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-12 reveal">
+            <img src="assets/images/faq-candelabra.webp" alt="" aria-hidden="true" class="faq-candelabra" loading="lazy" />
+            <h2 class="section-heading" data-i18n="faq.title">FAQ</h2>
+          </div>
+
+          <div class="faq-list reveal" id="faq-accordion">
+            <div class="royal-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.1.q">When should I RSVP by?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n="faq.1.a">Please RSVP by 28 August 2026.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="royal-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.2.q">When should I arrive?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n="faq.2.a">Please arrive at 7:00 PM.</p>
+                </div>
+              </div>
+            </div>
+
+            <div class="royal-card faq-item">
+              <button type="button" class="faq-trigger" aria-expanded="false">
+                <span data-i18n="faq.3.q">Are kids welcome?</span>
+                <svg class="faq-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="m6 9 6 6 6-6"></path>
+                </svg>
+              </button>
+              <div class="faq-panel">
+                <div class="faq-panel-inner">
+                  <p class="faq-answer" data-i18n="faq.3.a">While we love your little ones, our wedding is an adults-only celebration.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <img src="assets/images/faq-portrait.webp" alt="" aria-hidden="true" class="faq-portrait reveal" loading="lazy" />
+        </div>
+      </section>
+
+      <!-- 6. Where to Stay -->
+      <section class="section-padding section-ivory">
+        <div class="max-w-3xl mx-auto">
+          <div class="text-center mb-8 reveal">
+            <h2 class="section-heading" data-i18n="hotels.title">Where to Stay</h2>
+            <div class="gold-rule mx-auto"></div>
+          </div>
+
+          <div class="hotel-list">
+            <div class="royal-card hotel-card reveal">
+              <div class="min-w-0">
+                <h3 class="hotel-name">Domaine des Etangs, Auberge Resorts</h3>
+                <p class="hotel-dist">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>20 min drive · Massignac</span>
+                </p>
+              </div>
+              <a href="https://www.aubergeresorts.com/domainedesetangs/" target="_blank" rel="noopener noreferrer" class="royal-btn-outline shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+                <span data-i18n="hotels.view">View hotel</span>
+              </a>
+            </div>
+
+            <div class="royal-card hotel-card reveal">
+              <div class="min-w-0">
+                <h3 class="hotel-name">Chais Monnet Hôtel &amp; Spa</h3>
+                <p class="hotel-dist">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>45 min drive · Cognac</span>
+                </p>
+              </div>
+              <a href="https://www.chaismonnethotel.com/" target="_blank" rel="noopener noreferrer" class="royal-btn-outline shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+                <span data-i18n="hotels.view">View hotel</span>
+              </a>
+            </div>
+
+            <div class="royal-card hotel-card reveal">
+              <div class="min-w-0">
+                <h3 class="hotel-name">Mercure Angoulême Hôtel de France</h3>
+                <p class="hotel-dist">
+                  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                  </svg>
+                  <span>35 min drive · Angoulême</span>
+                </p>
+              </div>
+              <a href="https://all.accor.com/hotel/1213/index.en.shtml" target="_blank" rel="noopener noreferrer" class="royal-btn-outline shrink-0">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                </svg>
+                <span data-i18n="hotels.view">View hotel</span>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <img src="assets/images/fountain-urns.webp" alt="" aria-hidden="true" class="fountain-urns" loading="lazy" />
+      </section>
+
+      <!-- 7. Discover Nouvelle-Aquitaine -->
+      <section class="discover-section">
+        <div class="max-w-3xl mx-auto relative z-20">
+          <div class="text-center mb-14 reveal">
+            <h2 class="section-heading" data-i18n="dubai.title">Discover Nouvelle-Aquitaine</h2>
+            <div class="gold-rule mx-auto"></div>
+            <p class="mt-4 text-plum-90 font-body italic" data-i18n="dubai.subtitle">A few places while you're visiting</p>
+          </div>
+
+          <div class="space-y-14">
+            <!-- Restaurants & Cafes -->
+            <div class="relative">
+              <h3 class="discover-cat-title reveal" data-i18n="dubai.cat.restaurants">Restaurants &amp; Cafés</h3>
+              <div class="gold-rule mx-auto mb-6"></div>
+              <div class="cards-grid-2">
+                <a href="https://www.aubergeresorts.com/domainedesetangs/dining/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Les Sources de Fontanille</h4>
+                    <p class="place-area">Massignac</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.chaismonnethotel.com/en/gastronomy/les-foudres/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Les Foudres</h4>
+                    <p class="place-area">Cognac</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.restaurant-laruelle.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">La Ruelle</h4>
+                    <p class="place-area">Angoulême</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.hostellerie-chateau.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Hostellerie du Château</h4>
+                    <p class="place-area">La Rochefoucauld</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.hotel-terminus-cognac.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Le Terminus</h4>
+                    <p class="place-area">Cognac</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+              </div>
+              <img src="assets/images/column-vase.webp" alt="" aria-hidden="true" class="decor-column-vase reveal" loading="lazy" />
+            </div>
+
+            <!-- Shopping -->
+            <div class="relative">
+              <h3 class="discover-cat-title reveal" data-i18n="dubai.cat.shopping">Shopping</h3>
+              <div class="gold-rule mx-auto mb-6"></div>
+              <div class="cards-grid-2">
+                <a href="https://www.angouleme-tourisme.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Marché des Halles</h4>
+                    <p class="place-area">Angoulême</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.angouleme-tourisme.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Rue Marengo</h4>
+                    <p class="place-area">Angoulême</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.tourism-cognac.com/en/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Maisons de Cognac</h4>
+                    <p class="place-area">Cognac</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+              </div>
+              <img src="assets/images/balustrade-florals.webp" alt="" aria-hidden="true" class="decor-balustrade reveal" loading="lazy" />
+            </div>
+
+            <!-- Villages & Landmarks -->
+            <div class="relative pt-10 md:pt-14">
+              <img src="assets/images/pools-urn.webp" alt="" aria-hidden="true" class="decor-pools-urn reveal" loading="lazy" />
+              <h3 class="discover-cat-title reveal" data-i18n="dubai.cat.pools">Villages &amp; Landmarks</h3>
+              <div class="gold-rule mx-auto mb-6"></div>
+              <div class="cards-grid-2">
+                <a href="https://www.aubeterresurdronne.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Aubeterre-sur-Dronne</h4>
+                    <p class="place-area">Charente</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.chateau-la-rochefoucauld.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Château de La Rochefoucauld</h4>
+                    <p class="place-area">Charente</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+                <a href="https://www.angouleme-tourisme.com/" target="_blank" rel="noopener noreferrer" class="royal-card place-card reveal">
+                  <div class="min-w-0">
+                    <h4 class="place-name">Vieil Angoulême</h4>
+                    <p class="place-area">Angoulême</p>
+                  </div>
+                  <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M15 3h6v6"></path><path d="M10 14 21 3"></path><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
+                  </svg>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Beauty Services -->
+      <section class="section-padding section-ivory">
+        <img src="assets/images/tassel-pink.webp" alt="" aria-hidden="true" class="tassel tassel--left tassel-sway-a" loading="lazy" />
+        <img src="assets/images/tassel-gold.webp" alt="" aria-hidden="true" class="tassel tassel--right tassel-sway-b" loading="lazy" />
+
+        <div class="max-w-3xl mx-auto relative z-20">
+          <div class="text-center mb-12 reveal">
+            <h2 class="section-heading" data-i18n="beauty.title">Beauty Services</h2>
+            <div class="gold-rule mx-auto"></div>
+          </div>
+
+          <div class="cards-grid-2">
+            <a href="tel:33545922525" class="royal-card place-card reveal">
+              <div class="min-w-0">
+                <h4 class="place-name">Dessange</h4>
+                <p class="place-area">Angoulême</p>
+                <p class="mt-1 text-sm text-plum-80 font-body">+33 5 45 92 25 25</p>
+              </div>
+              <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+
+            <a href="tel:33545953030" class="royal-card place-card reveal">
+              <div class="min-w-0">
+                <h4 class="place-name">Camille Albane</h4>
+                <p class="place-area">Angoulême</p>
+                <p class="mt-1 text-sm text-plum-80 font-body">+33 5 45 95 30 30</p>
+              </div>
+              <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+
+            <a href="tel:33545920404" class="royal-card place-card reveal">
+              <div class="min-w-0">
+                <h4 class="place-name">Jean Louis David</h4>
+                <p class="place-area">Angoulême</p>
+                <p class="mt-1 text-sm text-plum-80 font-body">+33 5 45 92 04 04</p>
+              </div>
+              <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+
+            <a href="tel:33545952525" class="royal-card place-card reveal">
+              <div class="min-w-0">
+                <h4 class="place-name">Franck Provost</h4>
+                <p class="place-area">Angoulême</p>
+                <p class="mt-1 text-sm text-plum-80 font-body">+33 5 45 95 25 25</p>
+              </div>
+              <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+
+            <a href="tel:33545386060" class="royal-card place-card reveal">
+              <div class="min-w-0">
+                <h4 class="place-name">L'Atelier du Barbier</h4>
+                <p class="place-area">Angoulême</p>
+                <p class="mt-1 text-sm text-plum-80 font-body">+33 5 45 38 60 60</p>
+              </div>
+              <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+
+            <a href="tel:33545921515" class="royal-card place-card reveal">
+              <div class="min-w-0">
+                <h4 class="place-name">Body Minute</h4>
+                <p class="place-area">Angoulême</p>
+                <p class="mt-1 text-sm text-plum-80 font-body">+33 5 45 92 15 15</p>
+              </div>
+              <svg class="place-ext-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"></path>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. Gifts -->
+      <section class="section-padding section-ivory" style="padding-top: 2rem;">
+        <div class="gifts-backdrop" aria-hidden="true">
+          <div class="gifts-backdrop-img"></div>
+          <div class="gifts-blur-top"></div>
+          <div class="gifts-blur-bottom"></div>
+          <img src="assets/images/tassel-pink.webp" alt="" class="tassel tassel--left tassel-sway-slow-a" loading="lazy" />
+          <img src="assets/images/tassel-gold.webp" alt="" class="tassel tassel--right tassel-sway-slow-b" loading="lazy" />
+        </div>
+
+        <div class="relative z-10 max-w-2xl mx-auto">
+          <div class="text-center reveal">
+            <img src="assets/images/gifts-cake.webp" alt="Gifts" class="gifts-cake" loading="lazy" />
+            <h2 class="section-heading" data-i18n="gifts.title">Gifts</h2>
+            <div class="gold-rule w-24 mx-auto mb-6"></div>
+
+            <div class="max-w-lg mx-auto">
+              <div class="royal-card p-8 md:p-10 text-center">
+                <p class="text-plum-90 font-body leading-relaxed text-lg italic mb-6" data-i18n="gifts.intro">
+                  Your presence is the best gift — having you by our side on this special day is truly all we need. However, if you wish to give a gift, please see the details below:
+                </p>
+
+                <button id="gifts-toggle" type="button" class="gifts-toggle-btn" aria-expanded="false">
+                  <span id="gifts-toggle-label" data-i18n="gifts.reveal">Reveal bank details</span>
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m6 9 6 6 6-6"></path>
+                  </svg>
+                </button>
+
+                <div id="bank-panel" class="bank-panel">
+                  <div class="bank-panel-inner">
+                    <div class="gold-rule w-16 mx-auto mt-8 mb-8"></div>
+                    <h3 class="font-display text-2xl text-plum mb-6" data-i18n="gifts.bankTransfer">Bank Transfer</h3>
+                    <div class="space-y-5">
+                      <div class="bank-row">
+                        <div class="min-w-0">
+                          <p class="text-plum-50 text-xs uppercase tracking-widest font-body mb-1" data-i18n="gifts.bankLabel">Bank</p>
+                          <p class="text-plum font-body text-base leading-snug break-words">Banque Placeholder SA</p>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="Banque Placeholder SA" aria-label="Copy Bank">
+                          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M20 6 9 17l-5-5"></path></svg>
+                        </button>
+                      </div>
+
+                      <div class="bank-row">
+                        <div class="min-w-0">
+                          <p class="text-plum-50 text-xs uppercase tracking-widest font-body mb-1" data-i18n="gifts.addressLabel">Address</p>
+                          <p class="text-plum font-body text-base leading-snug break-words">12 Rue de l'Exemple, 75001 Paris, France</p>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="12 Rue de l'Exemple, 75001 Paris, France" aria-label="Copy Address">
+                          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M20 6 9 17l-5-5"></path></svg>
+                        </button>
+                      </div>
+
+                      <div class="bank-row">
+                        <div class="min-w-0">
+                          <p class="text-plum-50 text-xs uppercase tracking-widest font-body mb-1" data-i18n="gifts.holdersLabel">Account Holders</p>
+                          <p class="text-plum font-body text-base leading-snug break-words">Lucia Doe and Matteo Rossi</p>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="Lucia Doe and Matteo Rossi" aria-label="Copy Account Holders">
+                          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M20 6 9 17l-5-5"></path></svg>
+                        </button>
+                      </div>
+
+                      <div class="bank-row">
+                        <div class="min-w-0">
+                          <p class="text-plum-50 text-xs uppercase tracking-widest font-body mb-1">IBAN</p>
+                          <p class="text-plum font-body text-base leading-snug break-words">FR76 3000 4000 5000 6000 7000 123</p>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="FR76 3000 4000 5000 6000 7000 123" aria-label="Copy IBAN">
+                          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M20 6 9 17l-5-5"></path></svg>
+                        </button>
+                      </div>
+
+                      <div class="bank-row">
+                        <div class="min-w-0">
+                          <p class="text-plum-50 text-xs uppercase tracking-widest font-body mb-1">SWIFT/BIC</p>
+                          <p class="text-plum font-body text-base leading-snug break-words">PLCHFRPPXXX</p>
+                        </div>
+                        <button type="button" class="copy-btn" data-copy="PLCHFRPPXXX" aria-label="Copy SWIFT/BIC">
+                          <svg class="icon-copy" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+                          <svg class="icon-check" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" hidden><path d="M20 6 9 17l-5-5"></path></svg>
+                        </button>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 10. RSVP -->
+      <section id="rsvp" class="section-padding rsvp-section">
+        <img src="assets/images/floral-frame-bg.webp" alt="" aria-hidden="true" class="rsvp-floral-bg" loading="lazy" />
+        <div class="rsvp-floral-overlay" aria-hidden="true"></div>
+
+        <!-- RSVP Form View -->
+        <div id="rsvp-form-view">
+          <div class="relative text-center mb-10 reveal">
+            <div class="max-w-xl mx-auto px-6">
+              <h2 class="section-heading" data-i18n="rsvp.title">RSVP</h2>
+              <div class="gold-rule w-24 mx-auto mt-4 mb-3"></div>
+              <p class="font-serif italic text-plum-90">
+                <span data-i18n="rsvp.deadline.before">Please respond by </span>
+                <span data-i18n="rsvp.deadline.date">28 August 2026</span>
+                <span data-i18n="rsvp.deadline.after">.</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="relative max-w-xl mx-auto px-6">
+            <form id="rsvp-form" class="space-y-6 reveal" novalidate>
+              <div>
+                <p class="text-plum font-display tracking-wide text-base" data-i18n="rsvp.attend">Will you attend? *</p>
+                <div class="rsvp-radio-group" role="radiogroup" aria-label="Attendance">
+                  <label class="rsvp-radio-option" for="rsvp-yes">
+                    <input class="rsvp-radio-input" type="radio" name="attendance" id="rsvp-yes" value="yes" checked />
+                    <span class="text-plum font-body" data-i18n="rsvp.yes">Yes, I'll be there</span>
+                  </label>
+                  <label class="rsvp-radio-option" for="rsvp-no">
+                    <input class="rsvp-radio-input" type="radio" name="attendance" id="rsvp-no" value="no" />
+                    <span class="text-plum font-body" data-i18n="rsvp.no">Sorry, I can't make it</span>
+                  </label>
+                </div>
+              </div>
+
+              <div>
+                <label for="rsvp-name" class="text-plum font-display tracking-wide text-base" data-i18n="rsvp.fullName">Full name *</label>
+                <input
+                  id="rsvp-name"
+                  type="text"
+                  required
+                  maxlength="100"
+                  class="mt-2 royal-input"
+                  placeholder="Your full name"
+                  data-i18n-placeholder="rsvp.fullNamePh"
+                />
+              </div>
+
+              <div>
+                <label for="rsvp-email" class="text-plum font-display tracking-wide text-base" data-i18n="rsvp.emailLabel">Email</label>
+                <input
+                  id="rsvp-email"
+                  type="email"
+                  maxlength="255"
+                  autocomplete="email"
+                  class="mt-2 royal-input"
+                  placeholder="you@example.com"
+                />
+              </div>
+
+              <div id="rsvp-allergies-field">
+                <label for="rsvp-allergies" class="text-plum font-display tracking-wide text-base" data-i18n="rsvp.allergiesLabel">Allergies or dietary requirements</label>
+                <input
+                  id="rsvp-allergies"
+                  type="text"
+                  maxlength="300"
+                  class="mt-2 royal-input"
+                  placeholder="e.g. vegetarian, gluten-free, nut allergy"
+                  data-i18n-placeholder="rsvp.allergiesPh"
+                />
+              </div>
+
+              <div>
+                <label for="rsvp-message" class="text-plum font-display tracking-wide text-base" data-i18n="rsvp.messageLabel">A message for the couple</label>
+                <textarea
+                  id="rsvp-message"
+                  maxlength="1000"
+                  class="mt-2 royal-input min-h-120 resize-none"
+                  placeholder="Share a wish, a memory, or a note…"
+                  data-i18n-placeholder="rsvp.messagePh"
+                ></textarea>
+              </div>
+
+              <button id="rsvp-submit" type="submit" class="w-full royal-btn">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M14.536 21.686a.5.5 0 0 0 .937-.024l6.5-19a.496.496 0 0 0-.635-.635l-19 6.5a.5.5 0 0 0-.024.937l7.93 3.18a2 2 0 0 1 1.112 1.11z"></path>
+                  <path d="m21.854 2.147-10.94 10.939"></path>
+                </svg>
+                <span data-i18n="rsvp.send">Send RSVP</span>
+              </button>
+            </form>
+          </div>
+        </div>
+
+        <!-- Confirmation: Attending = Yes -->
+        <div id="rsvp-conf-yes" class="relative z-10 flex-col-center px-6" hidden>
+          <h2 class="font-display text-4xl md:text-5xl text-plum mb-8 text-center" data-i18n="conf.yes.title">Thank you for confirming</h2>
+          <div class="space-y-6 max-w-2xl text-center">
+            <p class="text-plum-90 font-body text-lg md:text-xl leading-relaxed" data-i18n="conf.yes.p1">We're so happy you'll be joining us.</p>
+            <p class="text-plum-90 font-body text-base md:text-lg italic" data-i18n="conf.yes.p3">We look forward to seeing you on July 27th at Château de la Couronne, Nouvelle-Aquitaine.</p>
+          </div>
+          <p class="text-gold font-serif italic text-2xl mt-10" data-i18n="conf.signature">— Lucia &amp; Matteo</p>
+          <div class="mt-12 flex-col-center" style="gap: 1.5rem;">
+            <button id="add-calendar-btn" type="button" class="royal-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M8 2v4"></path><path d="M16 2v4"></path>
+                <path d="M21 13V6a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h8"></path>
+                <path d="M3 10h18"></path><path d="M16 19h6"></path><path d="M19 16v6"></path>
+              </svg>
+              <span data-i18n="conf.addCal">Add to Calendar</span>
+            </button>
+            <p class="text-plum-90 font-body text-sm max-w-lg text-center leading-relaxed italic" data-i18n="conf.cancelNote">
+              If you can no longer attend, please let us know before 28 August.
+            </p>
+          </div>
+        </div>
+
+        <!-- Confirmation: Attending = No -->
+        <div id="rsvp-conf-no" class="relative z-10 max-w-lg mx-auto text-center px-6" hidden>
+          <h2 class="font-display text-3xl md:text-5xl text-plum mb-6" data-i18n="conf.no.title">Thank you for letting us know</h2>
+          <p class="text-plum-90 font-body text-lg leading-relaxed" data-i18n="conf.no.body">We're sorry you can't join us. You'll be in our thoughts on this very special day.</p>
+          <p class="text-gold font-serif italic text-2xl mt-8" data-i18n="conf.signature">— Lucia &amp; Matteo</p>
+        </div>
+      </section>
+
+      <!-- 11. Footer -->
+      <footer class="invitation-footer">
+        <div class="footer-frame-border" aria-hidden="true"></div>
+        <div class="relative z-10 flex-col-center reveal">
+          <img src="assets/images/dress-portrait.webp" alt="" aria-hidden="true" loading="lazy" class="footer-portrait" />
+          <p class="font-display italic text-2xl text-plum mb-1">Lucia &amp; Matteo</p>
+          <p id="footer-date" class="text-sm text-plum-90 font-body tracking-30 uppercase">July 27, 2027</p>
+          <div class="gold-rule w-24 mx-auto mt-6"></div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" aria-live="polite"></div>
+
+    <script src="js/main.js" defer></script>
+  </body>
+</html>
