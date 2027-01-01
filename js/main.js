@@ -35,14 +35,6 @@
       "faq.2.a": "Please arrive at 7:00 PM.",
       "faq.3.q": "Are kids welcome?",
       "faq.3.a": "While we love your little ones, our wedding is an adults-only celebration.",
-      "hotels.title": "Where to Stay",
-      "hotels.view": "View hotel",
-      "dubai.title": "Discover Nouvelle-Aquitaine",
-      "dubai.subtitle": "A few places while you're visiting",
-      "dubai.cat.restaurants": "Restaurants & Cafés",
-      "dubai.cat.shopping": "Shopping",
-      "dubai.cat.pools": "Villages & Landmarks",
-      "beauty.title": "Beauty Services",
       "gifts.title": "Gifts",
       "gifts.intro":
         "Your presence is the best gift — having you by our side on this special day is truly all we need. However, if you wish to give a gift, please see the details below:",
@@ -112,14 +104,6 @@
       "faq.2.a": "Por favor, llega a las 19:00.",
       "faq.3.q": "¿Los niños son bienvenidos?",
       "faq.3.a": "Con todo el cariño a vuestros pequeños, esta celebración es solo para adultos.",
-      "hotels.title": "Dónde alojarse",
-      "hotels.view": "Ver hotel",
-      "dubai.title": "Descubre Nouvelle-Aquitaine",
-      "dubai.subtitle": "Algunos lugares para tu visita",
-      "dubai.cat.restaurants": "Restaurantes y cafés",
-      "dubai.cat.shopping": "Compras",
-      "dubai.cat.pools": "Pueblos y lugares de interés",
-      "beauty.title": "Servicios de belleza",
       "gifts.title": "Regalos",
       "gifts.intro":
         "Vuestra presencia es el mejor regalo — tenerte a nuestro lado en este día es más que suficiente. Si aun así deseas hacernos un regalo, aquí tienes los datos:",
@@ -302,6 +286,7 @@
 
       initHeroVideo();
       initScrollReveal();
+      initAutoScroll();
 
       requestAnimationFrame(() => {
         requestAnimationFrame(() => {
@@ -381,6 +366,32 @@
         }
       });
     }
+  }
+
+  function initAutoScroll() {
+    const root = document.documentElement;
+    const originalScrollBehavior = root.style.scrollBehavior;
+    const speed = 60;
+    let previousFrameTime = null;
+    root.style.scrollBehavior = "auto";
+
+    const scrollFrame = (time) => {
+      if (previousFrameTime === null) previousFrameTime = time;
+      const elapsed = Math.min(time - previousFrameTime, 100);
+      previousFrameTime = time;
+
+      const maxScroll = root.scrollHeight - window.innerHeight;
+      const nextScroll = Math.min(window.scrollY + (speed * elapsed) / 1000, maxScroll);
+      window.scrollTo(0, nextScroll);
+
+      if (nextScroll < maxScroll) {
+        requestAnimationFrame(scrollFrame);
+      } else {
+        root.style.scrollBehavior = originalScrollBehavior;
+      }
+    };
+
+    requestAnimationFrame(scrollFrame);
   }
 
   /* ==========================================================================
